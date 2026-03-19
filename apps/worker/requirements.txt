@@ -1,0 +1,5 @@
+redis
+pydantic-settings
+pydantic
+asyncpg
+
