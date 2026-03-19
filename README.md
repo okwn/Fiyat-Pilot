@@ -166,18 +166,23 @@ Kullanıcı girdisi → API → Redis job → Worker → connector’lar → nor
 ## Mimari Diyagram (Mermaid)
 
 ```mermaid
-flowchart TD
-  U[User] -->|Ürün bilgisi| W[Web Dashboard]
-  W -->|POST /api/v1/analyses| A[API (FastAPI)]
-  A -->|Redis job| Q[Queue (Redis)]
-  Q -->|Job tüket| WS[Worker (Python Async)]
-  WS --> C[Connector'lar]
-  C --> N[Normalization]
-  N --> R[Relevance Engine]
-  R --> P[Pricing Engine]
-  P --> S[(Sonuç - Postgres)]
-  S --> W2[Dashboard (polling)]
+flowchart LR
+    U[Kullanici] --> W[Web Dashboard]
+    W --> A[API]
+    A --> Q[Queue]
+    Q --> K[Worker]
+    K --> C[Connector Katmani]
+    C --> N[Normalization]
+    N --> R[Relevance Engine]
+    R --> P[Pricing Engine]
+    P --> S[Sonuc]
+    S --> W
 ```
+
+> Diyagram basit tutulmustur. Teknik route ve islem detaylari:
+> - `POST /api/v1/analyses`: analiz istegi olusturur
+> - Worker, queue uzerinden is alir ve pipeline adimlarini calistirir
+> - Sonuc verisi Postgres uzerinden API tarafindan dashboard a doner
 
 ---
 
